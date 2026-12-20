@@ -7,6 +7,27 @@ public class BubbleSortOptimizado {
     // Cuenta comparaciones e intercambios y retorna MetricasOrdenamiento.
     public MetricasOrdenamiento ordenar(int[] original) {
         int[] copia = Arrays.copyOf(original, original.length);
-        return new MetricasOrdenamiento(copia, 0, 0);
+        int comparaciones = 0;
+        int intercambios = 0;
+        int n = copia.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            boolean huboIntercambio = false;
+            for (int j = 0; j < n - 1 - i; j++) {
+                comparaciones++;
+                if (copia[j] > copia[j + 1]) {
+                    int temp = copia[j];
+                    copia[j] = copia[j + 1];
+                    copia[j + 1] = temp;
+                    intercambios++;
+                    huboIntercambio = true;
+                }
+            }
+            if (!huboIntercambio) {
+                break;
+            }
+        }
+
+        return new MetricasOrdenamiento(copia, comparaciones, intercambios);
     }
 }
